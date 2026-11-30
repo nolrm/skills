@@ -14,8 +14,16 @@ repo (`.claude/skills/<project>-ux`, `<project>-ui`, ...), and those win.
 
 ## Install
 
+With the [skills](https://skills.sh) CLI (copies the skills into your agent's folder):
+
 ```bash
-git clone <this repo> ~/other/skills
+npx skills add nolrm/skills
+```
+
+Or clone and symlink, so edits in the clone are live:
+
+```bash
+git clone https://github.com/nolrm/skills.git ~/other/skills
 ~/other/skills/install.sh
 ```
 
@@ -32,6 +40,10 @@ folder with the same name is kept, not overwritten, unless you pass `--replace`.
 - **Third-party content is copied and pinned, never fetched live.** See
   [`ui-design/SOURCE.md`](skills/ui-design/SOURCE.md); `scripts/check-upstream.sh` only prints a
   diff, and changes are merged by review.
+
+## Licence
+
+MIT, see [`LICENSE`](LICENSE).
 
 ## Credits
 
