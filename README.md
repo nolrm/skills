@@ -1,6 +1,6 @@
 # Skills
 
-My general agent skills: how I approach UX, UI, shipping, regression checks and retros. They hold
+My general agent skills: how I approach UX, UI, shipping, regression checks, retros and migrations. They hold
 method only - no product, client or employer details. Each project adds its own rules in its own
 repo (`.claude/skills/<project>-ux`, `<project>-ui`, ...), and those win.
 
@@ -11,6 +11,7 @@ repo (`.claude/skills/<project>-ux`, `<project>-ui`, ...), and those win.
 | [`retro`](skills/retro/SKILL.md) | Reviews a session and proposes the smallest durable fixes to checks, docs, standards and skills |
 | [`confidence-check`](skills/confidence-check/SKILL.md) | Reviews the diff, runs checks for affected packages, reports a confidence level and risks |
 | [`ship`](skills/ship/SKILL.md) | Verify, update docs, commit in the repo's style, flag DB migrations, push |
+| [`cleanroom`](skills/cleanroom/SKILL.md) | *Experimental.* Migrate an app or module to a new framework or language: inventory the old system, spec and scenarios, build from the spec only, prove parity |
 
 ## Install
 
