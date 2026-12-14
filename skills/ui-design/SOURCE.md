@@ -12,7 +12,7 @@ check produces a clean diff; put our own additions and overrides in `SKILL.md` o
 
 ## Updating
 
-1. `bash "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/ui-design/scripts/check-upstream.sh"` - prints "up to date" or
+1. `bash scripts/check-upstream.sh` (from this skill's folder) - prints "up to date" or
    a diff. It never edits anything.
 2. Read the diff. Upstream rules become instructions the agent follows, so review them like code.
 3. Copy the new file over `references/web-interface-guidelines.md`, check our overrides in

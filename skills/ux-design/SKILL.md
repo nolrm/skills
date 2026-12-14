@@ -1,6 +1,6 @@
 ---
 name: ux-design
-description: How to approach UX on any project - who the user is and where they are, the task flow, every state, copy, and scope honesty. Use before building a new screen, flow or feature, when planning one, or when the user asks to review a flow, "is this the right UX", "how should this work", onboarding, empty states, error handling or copy. Loads the project's own UX skill (named <project>-ux) when one exists; its rules win.
+description: How to approach UX on any project - who the user is and where they are, the task flow, every state, copy, and scope honesty. Use before building a new screen, flow or feature, when planning one, or when the user asks to review a flow, "is this the right UX", "how should this work", onboarding, empty states, error handling or copy. Loads the project's own UX skill (named <project>-ux) when one exists, and its rules win; can draft one when the user says "set up UX rules for this project".
 ---
 
 # UX design
@@ -10,11 +10,25 @@ own rules in a `<project>-ux` skill, and those rules win over anything here.
 
 ## 0. Load the project's rules first
 
-1. Look in the repo's `.claude/skills/` for a `*-ux` skill (and `*-ui` if the work is visual). Load it.
+1. Look in the repo's skills folders (`.claude/skills/`, `.agents/skills/`, `.cursor/skills/`) for a
+   `*-ux` skill (and `*-ui` if the work is visual). Load it.
 2. No project skill: read what exists - product overview, design brief, personas, journeys, feedback
    log, review logs (`docs/**/*{brief,persona,overview,journey,feedback,review}*`, `README.md`).
 3. Nothing at all: ask at most three questions - who uses this, on what device, in what setting.
 4. Say in one line which sources you used.
+5. If there was no project skill, offer once to set one up (see "Set up project rules"). Don't
+   block the task on it.
+
+## Set up project rules
+
+When the user agrees, or asks to "set up UX rules for this project":
+
+1. Fill `templates/project-ux.md` (in this skill's folder) from what step 0 found and the answers
+   to the three questions. Write only what is specific to this project; leave out what this skill
+   already says. Drop sections with nothing real in them; never invent users or rules.
+2. Name it after the project, for example `acme-ux`. Save to the folder the repo already uses for
+   skills (`.claude/skills/` if none), as `<project>-ux/SKILL.md`.
+3. Show the file, and suggest committing it so teammates get it too.
 
 ## 1. User and setting
 

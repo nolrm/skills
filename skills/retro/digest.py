@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Compact digest of a Claude Code session transcript, for the retro skill.
 
-Finds the session under the active profile ($CLAUDE_CONFIG_DIR, i.e. claude-p -> ~/.claude-personal,
-claude-w -> ~/.claude-work; falls back to ~/.claude), then prints prompts, tool usage, failures,
+Finds the session under the active profile ($CLAUDE_CONFIG_DIR if set, otherwise ~/.claude),
+then prints prompts, tool usage, failures,
 repeated mistakes and hot files. Never prints the raw transcript, and redacts credentials.
 
 Usage:

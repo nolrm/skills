@@ -1,13 +1,13 @@
 ---
-name: ship
-description: Finish a change in one go - verify, check and update docs, commit with a conventional message, flag any pending DB migrations, then push. Use when the user says "ship", "ship it", or "check docs, commit and push".
+name: ship-it
+description: Finish a change in one go - verify, check and update docs, commit with a conventional message, flag any pending DB migrations, then push. Use when the user says "ship-it", "ship it", or "check docs, commit and push". Named ship-it so it does not clash with Claude Code's built-in /ship.
 ---
 
-# Ship
+# Ship it
 
 Asking to ship counts as the user asking to commit and push for this run only.
 
-If the repo has its own release or ship rules (a repo-level `ship` skill, `RELEASING.md`,
+If the repo has its own release or ship rules (a repo-level `<project>-ship` skill, `RELEASING.md`,
 `.contextkit/standards/workflows.md`), follow those where they differ from this file.
 
 ## 0. Pre-flight
