@@ -78,7 +78,7 @@ Pick the lightest home that actually changes behaviour:
    - Specific to this repo or product -> the project's own skill (for example `<project>-ux`,
      `<project>-ui`), under its "Mistakes our reviews keep finding" list.
    - The same lesson already seen in a second project -> the global method skill (`ux-design`,
-     `ui-design`, `ship`, `confidence-check`, `retro`), and remove it from the project skills.
+     `ui-design`, `ship-it`, `confidence-check`, `cleanroom`, `retro`), and remove it from the project skills.
    - Never put employer, client or internal-system details in a global skill.
 
 Prefer editing an existing doc over writing a new one. If the fix is already written down, the

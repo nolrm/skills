@@ -1,6 +1,6 @@
 ---
 name: ui-design
-description: How to approach UI on any project - use the project's tokens and components, visual hierarchy, spacing, states, density per platform, motion, and a review mode with a pinned web interface checklist. Use when building or reviewing a screen, component or layout, or when the user asks "review the UI", "does this look right", "polish this", "check accessibility" or "audit this page". Loads the project's own UI skill (named <project>-ui) when one exists; its rules win.
+description: How to approach UI on any project - use the project's tokens and components, visual hierarchy, spacing, states, density per platform, motion, and a review mode with a pinned web interface checklist. Use when building or reviewing a screen, component or layout, or when the user asks "review the UI", "does this look right", "polish this", "check accessibility" or "audit this page". Loads the project's own UI skill (named <project>-ui) when one exists, and its rules win; can draft one when the user says "set up UI rules for this project". Pairs with visual style skills such as frontend-design.
 ---
 
 # UI design
@@ -10,13 +10,27 @@ This skill is the method. It picks no fonts, colours or style. Each project adds
 
 ## 0. Load the project's rules and design sources
 
-1. Look in the repo's `.claude/skills/` for a `*-ui` skill (and `*-ux` for flow questions). Load it.
+1. Look in the repo's skills folders (`.claude/skills/`, `.agents/skills/`, `.cursor/skills/`) for a
+   `*-ui` skill (and `*-ux` for flow questions). Load it.
 2. Find the design sources and use them: tokens (`tokens.ts`, `tailwind.config.*`, CSS custom
    properties in `globals.css`, `theme.ts`), the component library (`packages/ui`,
    `components/ui`), the brand doc, where fonts are loaded.
 3. No sources: propose a minimal token set (colours, type scale, spacing, radius) before building.
    Never scatter raw values.
 4. Say in one line which sources you used.
+5. If there was no project skill, offer once to set one up (see "Set up project rules"). Don't
+   block the task on it.
+
+## Set up project rules
+
+When the user agrees, or asks to "set up UI rules for this project":
+
+1. Fill `templates/project-ui.md` (in this skill's folder) from the sources step 0 found: token
+   files, component library, brand doc, how neighbouring screens are built. Write only what is
+   specific to this project. Drop sections with nothing real in them; never invent tokens or rules.
+2. Name it after the project, for example `acme-ui`. Save to the folder the repo already uses for
+   skills (`.claude/skills/` if none), as `<project>-ui/SKILL.md`.
+3. Show the file, and suggest committing it so teammates get it too.
 
 ## 1. Build with what exists
 
@@ -89,7 +103,7 @@ Only for feedback and continuity. 150 to 250ms, `transform` and `opacity` only, 
 changes:
 
 ```
-bash "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/ui-design/scripts/check-upstream.sh"
+bash <this skill's folder>/scripts/check-upstream.sh
 ```
 
 It only prints a diff. Merge changes by reading them, keep our overrides, then update the pinned
